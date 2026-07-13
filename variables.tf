@@ -221,7 +221,7 @@ variable "public_ip_address_id" {
 variable "public_network_access_enabled" {
   description = "Allow public network access to the management plane."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "virtual_network_type" {
