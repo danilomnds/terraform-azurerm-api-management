@@ -260,8 +260,8 @@ variable "tags" {
   default     = {}
 }
 
-variable "azure_ad_group_object_ids" {
-  description = "Azure AD group object IDs that will receive RBAC role assignment on the API Management Service."
+variable "azure_ad_groups" {
+  description = "Azure AD group object IDs that will receive RBAC role assignments on the API Management Service and its configured subnet."
   type        = list(string)
   default     = []
 }

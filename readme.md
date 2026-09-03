@@ -10,6 +10,7 @@ Module developed to standardize the creation of API Management resources on Micr
 | Module Version | Terraform Version | AzureRM Version |
 |----------------|-------------------| --------------- |
 | v1.0.0         | >= 1.15.7         | >= 4.80.0       |
+| v5.3.0         | >= 1.16.1         | = 5.3.0         |
 
 ## Specifying a version
 
@@ -26,7 +27,7 @@ The `StandardV2_1` SKU is the minimum corporate standard for non-production envi
 
 ```hcl
 module "api_management_dev" {
-  source              = "git::https://github.com/danilomnds/terraform-azurerm-api-management?ref=v1.0.0"
+  source              = "git::https://github.com/danilomnds/terraform-azurerm-api-management?ref=v5.3.0"
   name                = "apim-system-dev"
   location            = "Brazil South"
   resource_group_name = "rg-system-dev"
@@ -39,7 +40,7 @@ module "api_management_dev" {
     subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-xxxxx-network/providers/Microsoft.Network/virtualNetworks/vnet-xxxxx/subnets/snet-apim-dev"
   }
 
-  azure_ad_group_object_ids = [
+  azure_ad_groups = [
     "00000000-0000-0000-0000-000000000000",
   ]
 
@@ -56,7 +57,7 @@ Premium SKU is recommended for production environments in Brazil South (since Pr
 
 ```hcl
 module "api_management_production" {
-  source              = "git::https://github.com/danilomnds/terraform-azurerm-api-management?ref=v1.0.0"
+  source              = "git::https://github.com/danilomnds/terraform-azurerm-api-management?ref=v5.3.0"
   name                = "apim-system-prd"
   location            = "Brazil South"
   resource_group_name = "rg-system-prd"
@@ -69,7 +70,7 @@ module "api_management_production" {
     subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-xxxxx-network/providers/Microsoft.Network/virtualNetworks/vnet-xxxxx/subnets/snet-apim"
   }
 
-  azure_ad_group_object_ids = [
+  azure_ad_groups = [
     "00000000-0000-0000-0000-000000000000",
   ]
 
@@ -111,8 +112,8 @@ module "api_management_production" {
 | virtual_network_configuration | Virtual network subnet configuration (`subnet_id`) | `object` | `null` | No |
 | timeouts | Resource operation timeouts (`create`, `read`, `update`, `delete`) | `object` | `null` | No |
 | tags | Custom tags merged with CCoE default tags | `map(string)` | `{}` | No |
-| azure_ad_group_object_ids | Azure AD group object IDs for RBAC assignment | `list(string)` | `[]` | No |
-| role_definition_name | RBAC role name assigned to `azure_ad_group_object_ids` | `string` | `"API Management Service Contributor"` | No |
+| azure_ad_groups | Azure AD group object IDs for RBAC assignment. When `virtual_network_configuration` is set, these groups also receive `Network Join Custom` on the configured subnet. | `list(string)` | `[]` | No |
+| role_definition_name | RBAC role name assigned to `azure_ad_groups` | `string` | `"API Management Service Contributor"` | No |
 
 ## Output variables
 
@@ -128,3 +129,19 @@ module "api_management_production" {
 
 Terraform Azure API Management: <br>
 [https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management)<br>
+
+## Release Notes
+
+### [v5.3.0] - 2026-09-03
+
+#### Added
+- When `virtual_network_configuration` is set, each `azure_ad_groups` entry receives the `Network Join Custom` role on the configured subnet.
+
+#### Changed
+- Upgraded the Terraform CLI requirement to `>= 1.16.1`.
+- Pinned the AzureRM provider to `5.3.0`.
+- Renamed the breaking input variable `azure_ad_group_object_ids` to `azure_ad_groups`.
+- Updated module examples to use the `v5.3.0` GitHub source tag.
+
+#### Compatibility
+- Reviewed all `azurerm_api_management` arguments and blocks used by this module against AzureRM `5.3.0`; no unsupported parameters were found or removed.

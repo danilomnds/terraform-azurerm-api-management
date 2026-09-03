@@ -210,8 +210,16 @@ resource "azurerm_api_management" "api_management" {
   }
 }
 
+resource "azurerm_role_assignment" "network_join_custom" {
+  for_each = var.virtual_network_configuration == null ? toset([]) : toset(var.azure_ad_groups)
+
+  scope                = var.virtual_network_configuration.subnet_id
+  role_definition_name = "Network Join Custom"
+  principal_id         = each.value
+}
+
 resource "azurerm_role_assignment" "api_management_service_contributor" {
-  for_each = toset(var.azure_ad_group_object_ids)
+  for_each = toset(var.azure_ad_groups)
 
   scope                = azurerm_api_management.api_management.id
   role_definition_name = var.role_definition_name

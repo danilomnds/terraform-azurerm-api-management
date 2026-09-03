@@ -1,10 +1,10 @@
 terraform {
-  required_version = ">= 1.15.7"
+  required_version = ">= 1.16.1"
 
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 4.80.0"
+      version = "= 5.3.0"
     }
   }
 }
